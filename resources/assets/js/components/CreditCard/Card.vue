@@ -133,6 +133,7 @@ export default {
       currentPlaceholder: '',
       chip_src: app_url + '/public/img/credit_card/chip.png',
       card_type_src: app_url + '/public/img/credit_card/',
+      randomBackgroundIndex: Math.floor(Math.random() * 25 + 1)
     }
   },
   watch: {
@@ -203,9 +204,8 @@ export default {
       return '' // default type
     },
     currentCardBackground () {
-      if (this.randomBackgrounds && !this.backgroundImage) { // TODO will be optimized
-        let random = Math.floor(Math.random() * 25 + 1)
-        return `https://raw.githubusercontent.com/muhammederdem/credit-card-form/master/src/assets/images/${random}.jpeg`
+      if (this.randomBackgrounds && !this.backgroundImage) {
+        return `https://raw.githubusercontent.com/muhammederdem/credit-card-form/master/src/assets/images/${this.randomBackgroundIndex}.jpeg`
       } else if (this.backgroundImage) {
         return this.backgroundImage
       } else {
