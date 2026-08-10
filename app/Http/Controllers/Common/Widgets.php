@@ -171,7 +171,13 @@ class Widgets extends Controller
             $widget = app('App\Widgets\\' .  ucfirst($request->get('widget')));
         }
 
-        $response = $widget->{$request->get('method')}($request);
+        $method = $request->get('method');
+
+        if (!in_array($method, ['show'], true) || !method_exists($widget, $method)) {
+            abort(403, 'Unauthorized method call.');
+        }
+
+        $response = $widget->{$method}($request);
 
         return response()->json($response);
     }

@@ -168,4 +168,59 @@ class DashboardsTest extends FeatureTestCase
 
         return $request;
     }
+
+    public function testItShouldGetDataForAllowedMethod()
+    {
+        $dashboard = Dashboard::first() ?? Dashboard::factory()->create();
+
+        $request = [
+            'dashboard_id' => $dashboard->id,
+            'name' => $this->faker->name,
+            'class' => 'App\Widgets\Receivables',
+            'widget' => 'receivables',
+            'method' => 'show',
+        ];
+
+        $this->loginAs()
+            ->post(route('widgets.getData'), $request)
+            ->assertOk();
+    }
+
+    public function testItShouldNotGetDataForDisallowedMethod()
+    {
+        $this->withExceptionHandling();
+
+        $dashboard = Dashboard::first() ?? Dashboard::factory()->create();
+
+        $request = [
+            'dashboard_id' => $dashboard->id,
+            'name' => $this->faker->name,
+            'class' => 'App\Widgets\Receivables',
+            'widget' => 'receivables',
+            'method' => 'getDescription', // exists on Widget but is not in allowed list
+        ];
+
+        $this->loginAs()
+            ->post(route('widgets.getData'), $request)
+            ->assertStatus(403);
+    }
+
+    public function testItShouldNotGetDataForNonExistentMethod()
+    {
+        $this->withExceptionHandling();
+
+        $dashboard = Dashboard::first() ?? Dashboard::factory()->create();
+
+        $request = [
+            'dashboard_id' => $dashboard->id,
+            'name' => $this->faker->name,
+            'class' => 'App\Widgets\Receivables',
+            'widget' => 'receivables',
+            'method' => 'someFakeMethodName',
+        ];
+
+        $this->loginAs()
+            ->post(route('widgets.getData'), $request)
+            ->assertStatus(403);
+    }
 }
