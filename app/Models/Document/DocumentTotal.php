@@ -6,7 +6,6 @@ use App\Abstracts\Model;
 use App\Models\Setting\Tax;
 use App\Traits\DateTime;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class DocumentTotal extends Model
 {
